@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học Từ Vựng Tiếng Trung</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/hanzi-writer/3.5.0/hanzi-writer.min.js"></script>
+<style>
+:root{--red:#e53935;--red-light:#ffebee;--gold:#f9a825;--gold-light:#fffde7;--green:#2e7d32;--green-light:#e8f5e9;--blue:#1565c0;--blue-light:#e3f2fd;--gray:#546e7a;--bg:#f5f5f5;--card:#ffffff;--radius:16px;--shadow:0 4px 20px rgba(0,0,0,.10);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:#212121;min-height:100vh;}
+header{background:linear-gradient(135deg,var(--red) 0%,#b71c1c 100%);color:white;padding:18px 24px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+header .logo{font-size:32px;}
+header h1{font-size:22px;font-weight:700;}
+header p{font-size:13px;opacity:.85;margin-top:2px;}
+nav{background:white;display:flex;border-bottom:2px solid #eee;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+nav button{flex:1;padding:14px 8px;border:none;background:none;font-size:14px;font-weight:600;color:var(--gray);cursor:pointer;transition:all .2s;border-bottom:3px solid transparent;display:flex;align-items:center;justify-content:center;gap:6px;}
+nav button.active{color:var(--red);border-bottom-color:var(--red);background:var(--red-light);}
+nav button:hover:not(.active){background:#fafafa;color:#333;}
+main{max-width:820px;margin:0 auto;padding:28px 16px 60px;}
+.section{display:none;}.section.active{display:block;}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;margin-bottom:20px;}
+/* FC */
+.fc-controls{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+.fc-controls select,.fc-controls input{padding:8px 12px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;}
+.fc-info{font-size:13px;color:var(--gray);margin-left:auto;}
+.flashcard-wrap{perspective:1200px;height:320px;cursor:pointer;user-select:none;margin-bottom:20px;}
+.flashcard-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);}
+.flashcard-wrap.flipped .flashcard-inner{transform:rotateY(180deg);}
+.fc-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;}
+.fc-front{background:linear-gradient(135deg,#fff 0%,#fff8f8 100%);border:2px solid #ffcdd2;box-shadow:var(--shadow);}
+.fc-back{background:linear-gradient(135deg,#fff 0%,#f1f8e9 100%);border:2px solid #c8e6c9;box-shadow:var(--shadow);transform:rotateY(180deg);}
+.fc-hanzi{font-size:88px;line-height:1;color:var(--red);font-weight:300;}
+.fc-pinyin{font-size:22px;color:var(--gold);margin-top:10px;font-style:italic;}
+.fc-type-badge{font-size:12px;background:var(--red-light);color:var(--red);padding:3px 10px;border-radius:20px;margin-top:10px;}
+.fc-hint{font-size:13px;color:#bbb;margin-top:16px;}
+.fc-back .fc-hanzi{font-size:64px;}
+.fc-meaning{font-size:26px;font-weight:700;color:var(--green);margin-top:8px;}
+.fc-example{font-size:14px;color:#666;margin-top:12px;text-align:center;line-height:1.6;max-width:340px;border-top:1px dashed #ddd;padding-top:12px;}
+.fc-btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn{padding:11px 22px;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:7px;}
+.btn-prev{background:#eceff1;color:#546e7a;}.btn-prev:hover{background:#cfd8dc;}
+.btn-next{background:var(--red);color:white;}.btn-next:hover{background:#c62828;}
+.btn-audio{background:var(--gold-light);color:#f57f17;}.btn-audio:hover{background:#fff9c4;}
+.btn-stroke{background:var(--blue-light);color:var(--blue);}.btn-stroke:hover{background:#bbdefb;}
+.btn-shuffle{background:#f3e5f5;color:#7b1fa2;}.btn-shuffle:hover{background:#e1bee7;}
+.btn-reset{background:#e8f5e9;color:var(--green);}.btn-reset:hover{background:#c8e6c9;}
+.progress-bar{height:6px;background:#e0e0e0;border-radius:3px;overflow:hidden;margin-bottom:6px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:3px;transition:width .3s;}
+/* QUIZ */
+.quiz-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap;}
+.quiz-header select{padding:8px 12px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;}
+.quiz-score{margin-left:auto;font-weight:700;font-size:16px;color:var(--green);}
+.quiz-question-card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:32px;margin-bottom:20px;text-align:center;}
+.quiz-q-num{font-size:12px;color:#aaa;margin-bottom:8px;}
+.quiz-hanzi{font-size:72px;color:var(--red);line-height:1;}
+.quiz-pinyin{font-size:20px;color:var(--gold);font-style:italic;margin-top:8px;}
+.quiz-type{font-size:12px;color:var(--gray);margin-top:6px;}
+.quiz-prompt{font-size:15px;color:#555;margin-top:14px;}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.quiz-opt{background:white;border:2px solid #e0e0e0;border-radius:12px;padding:14px 16px;font-size:15px;font-weight:500;cursor:pointer;transition:all .18s;text-align:left;}
+.quiz-opt:hover:not(:disabled){border-color:var(--red);background:var(--red-light);}
+.quiz-opt.correct{background:var(--green-light);border-color:var(--green);color:var(--green);}
+.quiz-opt.wrong{background:#ffebee;border-color:#e53935;color:#e53935;}
+.quiz-opt:disabled{cursor:default;}
+.opt-letter{font-weight:700;color:var(--red);margin-right:8px;}
+.quiz-opt.correct .opt-letter{color:var(--green);}
+.quiz-opt.wrong .opt-letter{color:#e53935;}
+.quiz-feedback{text-align:center;padding:12px;border-radius:10px;font-size:15px;font-weight:600;margin-bottom:16px;display:none;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:var(--green-light);color:var(--green);}
+.quiz-feedback.fail{background:#ffebee;color:#e53935;}
+.quiz-result{background:white;border-radius:var(--radius);box-shadow:var(--shadow);padding:40px;text-align:center;display:none;}
+.quiz-result.show{display:block;}
+.quiz-result h2{font-size:28px;margin-bottom:10px;}
+.big-score{font-size:64px;font-weight:800;color:var(--red);}
+.quiz-result p{color:#666;margin-top:10px;font-size:16px;}
+/* STROKE */
+.stroke-search{display:flex;gap:10px;margin-bottom:20px;}
+.stroke-search input{flex:1;padding:12px 16px;border:1.5px solid #ddd;border-radius:10px;font-size:22px;}
+.stroke-search input:focus{outline:none;border-color:var(--red);}
+.stroke-search button{padding:12px 20px;background:var(--red);color:white;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;}
+.stroke-grid{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;}
+.stroke-chip{padding:7px 14px;background:var(--red-light);color:var(--red);border-radius:20px;cursor:pointer;font-size:22px;font-weight:600;border:1.5px solid transparent;transition:all .15s;}
+.stroke-chip:hover{border-color:var(--red);background:white;}
+.stroke-chip.active{background:var(--red);color:white;}
+.stroke-display{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;}
+.stroke-canvas-wrap{background:white;border-radius:12px;box-shadow:var(--shadow);padding:20px;text-align:center;}
+#stroke-canvas{border:1px dashed #e0e0e0;border-radius:8px;}
+.stroke-info-panel{flex:1;min-width:200px;}
+.stroke-info-panel h2{font-size:52px;color:var(--red);}
+.s-pinyin{font-size:22px;color:var(--gold);font-style:italic;}
+.s-meaning{font-size:18px;color:#333;margin-top:8px;}
+.s-type{font-size:13px;color:var(--gray);margin-top:4px;}
+.s-example{font-size:14px;color:#666;margin-top:12px;line-height:1.7;border-left:3px solid var(--red);padding-left:10px;}
+.stroke-btn-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+/* WORDLIST */
+.wl-search{display:flex;gap:10px;margin-bottom:16px;}
+.wl-search input{flex:1;padding:10px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:15px;}
+.wl-search input:focus{outline:none;border-color:var(--red);}
+.wl-count{font-size:13px;color:var(--gray);margin-bottom:12px;}
+.wl-table{width:100%;border-collapse:collapse;}
+.wl-table th{background:var(--red);color:white;padding:11px 14px;text-align:left;font-size:14px;}
+.wl-table td{padding:10px 14px;border-bottom:1px solid #f0f0f0;font-size:14px;vertical-align:top;}
+.wl-table tr:hover td{background:#fafafa;}
+.wl-hanzi{font-size:26px;font-weight:700;color:var(--red);cursor:pointer;}
+.wl-hanzi:hover{text-decoration:underline;}
+.wl-pinyin{color:var(--gold);font-style:italic;font-size:13px;}
+.wl-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;background:#eceff1;color:#546e7a;}
+.wl-audio-btn{background:none;border:none;cursor:pointer;font-size:18px;padding:2px 6px;border-radius:6px;}
+.wl-audio-btn:hover{background:var(--gold-light);}
+/* TOAST */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(80px);background:#323232;color:white;padding:12px 24px;border-radius:24px;font-size:14px;font-weight:500;opacity:0;transition:all .3s;z-index:999;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+@media(max-width:560px){
+  .fc-hanzi{font-size:60px;}
+  .quiz-options{grid-template-columns:1fr;}
+  nav button{font-size:12px;padding:12px 4px;}
+  .stroke-display{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🀄</div>
+  <div>
+    <h1>Học Từ Vựng Tiếng Trung</h1>
+    <p>HSK1 — 167 từ cơ bản · Flashcard · Trắc nghiệm · Nét chữ · Từ điển</p>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('flashcard',this)">🃏 Flashcard</button>
+  <button onclick="showTab('quiz',this)">📝 Trắc nghiệm</button>
+  <button onclick="showTab('stroke',this)">✍️ Nét chữ</button>
+  <button onclick="showTab('wordlist',this)">📚 Từ điển</button>
+</nav>
+
+<main>
+<!-- FLASHCARD -->
+<div id="flashcard" class="section active">
+  <div class="card" style="padding:18px 22px;">
+    <div class="fc-controls">
+      <select id="fc-filter" onchange="fcFilter()">
+        <option value="all">Tất cả từ loại</option>
+        <option value="Động từ">Động từ</option>
+        <option value="Danh từ">Danh từ</option>
+        <option value="Tính từ">Tính từ</option>
+        <option value="Đại từ">Đại từ</option>
+        <option value="Số từ">Số từ</option>
+        <option value="Lượng từ">Lượng từ</option>
+        <option value="Trạng từ">Trạng từ</option>
+      </select>
+      <button class="btn btn-shuffle" onclick="fcShuffle()">🔀 Trộn</button>
+      <button class="btn btn-reset" onclick="fcReset()">↺ Đặt lại</button>
+      <span class="fc-info" id="fc-info">1 / 167</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="fc-progress" style="width:1%"></div></div>
+  </div>
+
+  <div class="flashcard-wrap" id="fc-wrap" onclick="fcFlip()">
+    <div class="flashcard-inner" id="fc-inner">
+      <div class="fc-face fc-front">
+        <div class="fc-hanzi" id="fc-hanzi">爱</div>
+        <div class="fc-pinyin" id="fc-pinyin">ài</div>
+        <div class="fc-type-badge" id="fc-type">Động từ</div>
+        <div class="fc-hint">👆 Nhấp để lật · Xem nghĩa</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-hanzi" id="fc-hanzi-b">爱</div>
+        <div class="fc-pinyin" id="fc-pinyin-b">ài</div>
+        <div class="fc-meaning" id="fc-meaning">Yêu</div>
+        <div class="fc-example" id="fc-example">我很爱他。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-btn-row">
+    <button class="btn btn-prev" onclick="fcNav(-1)">← Trước</button>
+    <button class="btn btn-audio" onclick="speakCurrent()">🔊 Phát âm</button>
+    <button class="btn btn-stroke" onclick="fcGoStroke()">✍️ Nét chữ</button>
+    <button class="btn btn-next" onclick="fcNav(1)">Tiếp →</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="card" style="padding:18px 22px;">
+    <div class="quiz-header">
+      <label style="font-weight:600;font-size:14px;">Kiểu câu hỏi:</label>
+      <select id="quiz-mode">
+        <option value="zh2vi">Hán → Việt</option>
+        <option value="vi2zh">Việt → Hán</option>
+        <option value="py">Hán → Phiên âm</option>
+      </select>
+      <button class="btn btn-next" style="padding:8px 18px;font-size:14px;" onclick="startQuiz()">🎯 Bắt đầu</button>
+      <div class="quiz-score" id="quiz-score">✅ 0 &nbsp;❌ 0</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="quiz-progress" style="width:0%"></div></div>
+  </div>
+
+  <div id="quiz-area">
+    <div class="quiz-question-card">
+      <div class="quiz-q-num" id="quiz-qnum">Nhấn Bắt đầu để chơi</div>
+      <div class="quiz-hanzi" id="quiz-hanzi" style="font-size:48px;color:#ccc;">?</div>
+      <div class="quiz-pinyin" id="quiz-pinyin"></div>
+      <div class="quiz-type" id="quiz-qtype"></div>
+      <div class="quiz-prompt" id="quiz-prompt">Chọn câu trả lời đúng</div>
+    </div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <div style="text-align:center;"><button class="btn btn-next" id="quiz-next-btn" onclick="quizNext()" style="display:none;">Câu tiếp →</button></div>
+  </div>
+
+  <div class="quiz-result" id="quiz-result">
+    <div style="font-size:48px;">🎉</div>
+    <h2>Kết quả bài thi</h2>
+    <div class="big-score" id="quiz-final-score">0/20</div>
+    <p id="quiz-final-msg"></p>
+    <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <button class="btn btn-next" onclick="startQuiz()">🔄 Chơi lại</button>
+      <button class="btn btn-shuffle" onclick="showTab('flashcard',null);fcReset()">🃏 Ôn flashcard</button>
+    </div>
+  </div>
+</div>
+
+<!-- STROKE -->
+<div id="stroke" class="section">
+  <div class="card">
+    <h2 style="font-size:18px;margin-bottom:16px;">✍️ Xem thứ tự nét chữ Hán</h2>
+    <div class="stroke-search">
+      <input type="text" id="stroke-input" placeholder="Gõ 1 chữ Hán…" maxlength="2">
+      <button onclick="doStrokeSearch()">Tìm</button>
+    </div>
+    <p style="font-size:13px;color:#888;margin-bottom:10px;">Chọn nhanh từ đơn trong bài (170 từ):</p>
+    <div class="stroke-grid" id="stroke-chips"></div>
+  </div>
+  <div id="stroke-result" style="display:none;">
+    <div class="card">
+      <div class="stroke-display">
+        <div class="stroke-canvas-wrap">
+          <div id="stroke-canvas"></div>
+          <div class="stroke-btn-row" style="justify-content:center;margin-top:12px;">
+            <button class="btn btn-stroke" onclick="strokeAnimate()">▶ Xem nét</button>
+            <button class="btn btn-reset" onclick="strokeQuiz()">✏️ Luyện viết</button>
+            <button class="btn btn-audio" onclick="speakChar(currentStrokeChar)">🔊 Phát âm</button>
+          </div>
+        </div>
+        <div class="stroke-info-panel" id="stroke-info-panel"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORDLIST -->
+<div id="wordlist" class="section">
+  <div class="card">
+    <h2 style="font-size:18px;margin-bottom:14px;">📚 Danh sách từ vựng — HSK1</h2>
+    <div class="wl-search">
+      <input type="text" id="wl-search" placeholder="🔍 Tìm theo chữ Hán, pinyin, tiếng Việt…" oninput="wlSearch()">
+    </div>
+    <div class="wl-count" id="wl-count"></div>
+    <div style="overflow-x:auto;">
+      <table class="wl-table">
+        <thead><tr>
+          <th>Hán tự</th><th>Phiên âm</th><th>Từ loại</th><th>Tiếng Việt</th><th>Ví dụ</th><th>🔊</th>
+        </tr></thead>
+        <tbody id="wl-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const VOCAB=[
+{zh:"爱",py:"ài",type:"Động từ",vi:"Yêu",ex:"我很爱他。"},
+{zh:"八",py:"bā",type:"Số từ",vi:"Số 8",ex:"七上八下"},
+{zh:"爸爸",py:"bàba",type:"Danh từ",vi:"Bố, ba",ex:"爸爸,我很爱你。"},
+{zh:"杯子",py:"bēizi",type:"Danh từ",vi:"Cốc uống nước",ex:"星巴克的杯子超级可爱。"},
+{zh:"北京",py:"Běijīng",type:"Tên riêng",vi:"Bắc Kinh",ex:"来中国旅行一定要来北京。"},
+{zh:"本",py:"běn",type:"Lượng từ",vi:"Cuốn, quyển",ex:"那本书很适合你的儿子。"},
+{zh:"不客气",py:"bú kèqi",type:"Cụm từ",vi:"Đừng khách khí",ex:"我没事，不客气。"},
+{zh:"不",py:"bù",type:"Trạng từ",vi:"Không",ex:"你不用担心。"},
+{zh:"菜",py:"cài",type:"Danh từ",vi:"Món ăn",ex:"你做几菜餐呢？"},
+{zh:"茶",py:"chá",type:"Danh từ",vi:"Trà",ex:"我很喜欢喝珍珠奶茶。"},
+{zh:"吃",py:"chī",type:"Động từ",vi:"Ăn",ex:"你想吃什么？"},
+{zh:"出租车",py:"chūzūchē",type:"Danh từ",vi:"Xe taxi",ex:"这次旅行我们借辆出租车吧。"},
+{zh:"打电话",py:"dǎ diànhuà",type:"Động từ",vi:"Gọi điện thoại",ex:"等我一下，我给老张打个电话吧。"},
+{zh:"大",py:"dà",type:"Tính từ",vi:"To, lớn",ex:"这双鞋有点大。"},
+{zh:"的",py:"de",type:"Trợ từ",vi:"...của...",ex:"我的书。"},
+{zh:"点",py:"diǎn",type:"Danh từ",vi:"Giờ (thời gian)",ex:"现在几点了？9点了。"},
+{zh:"电脑",py:"diànnǎo",type:"Danh từ",vi:"Máy tính",ex:"我喜欢这台电脑。"},
+{zh:"电视",py:"diànshì",type:"Danh từ",vi:"Ti vi",ex:"你家有电视吗？"},
+{zh:"电影",py:"diànyǐng",type:"Danh từ",vi:"Phim điện ảnh",ex:"我想去看电影。"},
+{zh:"东西",py:"dōngxi",type:"Danh từ",vi:"Đồ vật",ex:"你带的是什么东西？"},
+{zh:"都",py:"dōu",type:"Trạng từ",vi:"Đều",ex:"不管白天还是黑夜我都很想你。"},
+{zh:"读",py:"dú",type:"Động từ",vi:"Đọc",ex:"你的阅读课怎么样？"},
+{zh:"对不起",py:"duìbuqǐ",type:"Cụm từ",vi:"Xin lỗi",ex:"对不起，我知道我的错了。"},
+{zh:"多",py:"duō",type:"Tính từ",vi:"Nhiều, quá",ex:"你买太多了。"},
+{zh:"多少",py:"duōshao",type:"Đại từ",vi:"Bao nhiêu",ex:"你想买多少呢？"},
+{zh:"儿子",py:"érzi",type:"Danh từ",vi:"Con trai",ex:"这是我的儿子。"},
+{zh:"二",py:"èr",type:"Số từ",vi:"Số 2",ex:"第二是…"},
+{zh:"饭馆",py:"fànguǎn",type:"Danh từ",vi:"Cửa hàng ăn",ex:"今天去哪个饭馆呢？"},
+{zh:"飞机",py:"fēijī",type:"Danh từ",vi:"Máy bay",ex:"我想乘飞机。"},
+{zh:"分钟",py:"fēnzhōng",type:"Danh từ",vi:"Phút",ex:"现在5点30分钟。"},
+{zh:"高兴",py:"gāoxìng",type:"Tính từ",vi:"Vui vẻ, hào hứng",ex:"见到你我很高兴。"},
+{zh:"个",py:"gè",type:"Lượng từ",vi:"Cái, người (lượng từ chung)",ex:"你买几个？"},
+{zh:"工作",py:"gōngzuò",type:"Danh từ",vi:"Công việc",ex:"最近你工作怎么样？"},
+{zh:"狗",py:"gǒu",type:"Danh từ",vi:"Chó",ex:"我家有一只狗。"},
+{zh:"汉语",py:"Hànyǔ",type:"Danh từ",vi:"Tiếng Hán / tiếng Trung",ex:"你认为汉语难吗？"},
+{zh:"好",py:"hǎo",type:"Tính từ",vi:"Tốt, OK",ex:"你的作业很好。"},
+{zh:"喝",py:"hē",type:"Động từ",vi:"Uống",ex:"我喜欢喝果汁。"},
+{zh:"和",py:"hé",type:"Liên từ",vi:"Và",ex:"越南和中国是邻居。"},
+{zh:"很",py:"hěn",type:"Trạng từ",vi:"Rất",ex:"今天天气很冷。"},
+{zh:"后面",py:"hòumiàn",type:"Danh từ",vi:"Phía sau",ex:"我家在学校后面。"},
+{zh:"回",py:"huí",type:"Động từ",vi:"Quay về, trở về",ex:"今年很多人回家过节。"},
+{zh:"会",py:"huì",type:"Động từ",vi:"Sẽ, biết (làm gì)",ex:"我一定会做的。"},
+{zh:"火车站",py:"huǒchēzhàn",type:"Danh từ",vi:"Bến tàu hỏa",ex:"附近有火车站吗？"},
+{zh:"几",py:"jǐ",type:"Đại từ",vi:"Mấy, vài",ex:"你家有几口人？"},
+{zh:"家",py:"jiā",type:"Danh từ",vi:"Nhà, gia đình",ex:"我家有四口人。"},
+{zh:"叫",py:"jiào",type:"Động từ",vi:"Gọi, tên là",ex:"你叫什么名字？"},
+{zh:"今天",py:"jīntiān",type:"Danh từ",vi:"Hôm nay",ex:"今天你去哪？"},
+{zh:"九",py:"jiǔ",type:"Số từ",vi:"Số 9",ex:"今天上午九点上课。"},
+{zh:"开",py:"kāi",type:"Động từ",vi:"Mở",ex:"我在外面，你开门吧。"},
+{zh:"看",py:"kàn",type:"Động từ",vi:"Xem, nhìn",ex:"你想看什么呢？"},
+{zh:"看见",py:"kànjiàn",type:"Động từ",vi:"Nhìn thấy",ex:"你看见了没？"},
+{zh:"块",py:"kuài",type:"Lượng từ",vi:"Đồng (tiền)",ex:"这个三块钱。"},
+{zh:"来",py:"lái",type:"Động từ",vi:"Đến, tới",ex:"我来了。"},
+{zh:"老师",py:"lǎoshī",type:"Danh từ",vi:"Giáo viên, thầy/cô",ex:"张老师是我的老师。"},
+{zh:"了",py:"le",type:"Trợ từ",vi:"Đã, rồi (ngữ khí)",ex:"我做了。"},
+{zh:"冷",py:"lěng",type:"Tính từ",vi:"Lạnh",ex:"遇到寒冷的天气。"},
+{zh:"里",py:"lǐ",type:"Danh từ",vi:"Bên trong",ex:"我坐在家里。"},
+{zh:"零",py:"líng",type:"Số từ",vi:"Số 0",ex:"这个零字很难写。"},
+{zh:"六",py:"liù",type:"Số từ",vi:"Số 6",ex:"中国人很喜欢六字。"},
+{zh:"妈妈",py:"māma",type:"Danh từ",vi:"Mẹ, má",ex:"妈妈是我最爱的人。"},
+{zh:"吗",py:"ma",type:"Trợ từ",vi:"...không? (hỏi)",ex:"你喜欢我吗？"},
+{zh:"买",py:"mǎi",type:"Động từ",vi:"Mua",ex:"你想买几个？"},
+{zh:"猫",py:"māo",type:"Danh từ",vi:"Mèo",ex:"我家的第五个成员是小猫咪。"},
+{zh:"没",py:"méi",type:"Trạng từ",vi:"Chưa, không (có)",ex:"我还没到家。"},
+{zh:"没关系",py:"méi guānxi",type:"Cụm từ",vi:"Không sao",ex:"这件事跟那件事真的没关系。"},
+{zh:"米饭",py:"mǐfàn",type:"Danh từ",vi:"Cơm",ex:"你想吃什么？我想吃米饭。"},
+{zh:"明天",py:"míngtiān",type:"Danh từ",vi:"Ngày mai",ex:"明天去看电影吧。"},
+{zh:"名字",py:"míngzi",type:"Danh từ",vi:"Tên",ex:"你叫什么名字？"},
+{zh:"哪",py:"nǎ",type:"Đại từ",vi:"Nào, đâu",ex:"你家在哪呀？"},
+{zh:"那",py:"nà",type:"Đại từ",vi:"Đó, kia",ex:"这本书在那边。"},
+{zh:"呢",py:"ne",type:"Trợ từ",vi:"Thế, nhỉ, vậy",ex:"你呢？"},
+{zh:"能",py:"néng",type:"Động từ",vi:"Có thể",ex:"我能做得到的。"},
+{zh:"你",py:"nǐ",type:"Đại từ",vi:"Bạn, anh/chị/em",ex:"我爱你。"},
+{zh:"年",py:"nián",type:"Danh từ",vi:"Năm",ex:"他是我的童年。"},
+{zh:"女儿",py:"nǚér",type:"Danh từ",vi:"Con gái",ex:"我喜欢有女儿。"},
+{zh:"朋友",py:"péngyou",type:"Danh từ",vi:"Bạn bè",ex:"他是我的男朋友。"},
+{zh:"漂亮",py:"piàoliang",type:"Tính từ",vi:"Xinh đẹp",ex:"她很漂亮。"},
+{zh:"苹果",py:"píngguǒ",type:"Danh từ",vi:"Quả táo",ex:"圣诞节送苹果。"},
+{zh:"七",py:"qī",type:"Số từ",vi:"Số 7",ex:"现在七点。"},
+{zh:"钱",py:"qián",type:"Danh từ",vi:"Tiền",ex:"谁不爱钱呢？"},
+{zh:"前面",py:"qiánmiàn",type:"Danh từ",vi:"Phía trước",ex:"前面是我的学校。"},
+{zh:"请",py:"qǐng",type:"Động từ",vi:"Mời, làm ơn",ex:"我想请你去吃饭。"},
+{zh:"去",py:"qù",type:"Động từ",vi:"Đi",ex:"你去哪呀？"},
+{zh:"热",py:"rè",type:"Tính từ",vi:"Nóng",ex:"今天好热啊。"},
+{zh:"人",py:"rén",type:"Danh từ",vi:"Người",ex:"这个人是谁？"},
+{zh:"认识",py:"rènshi",type:"Động từ",vi:"Nhận biết, quen",ex:"我不认识她。"},
+{zh:"日",py:"rì",type:"Danh từ",vi:"Ngày",ex:"今天是2020年2月2日。"},
+{zh:"三",py:"sān",type:"Số từ",vi:"Số 3",ex:"三点了你还干嘛呀？"},
+{zh:"商店",py:"shāngdiàn",type:"Danh từ",vi:"Cửa hàng",ex:"这是你姐的商店，对吗？"},
+{zh:"上",py:"shàng",type:"Danh từ",vi:"Phía trên",ex:"你的儿子在上面。"},
+{zh:"上午",py:"shàngwǔ",type:"Danh từ",vi:"Buổi sáng",ex:"上午去工作。"},
+{zh:"少",py:"shǎo",type:"Tính từ",vi:"Ít, thiếu",ex:"我缺少了时间，所以做不到的。"},
+{zh:"谁",py:"shéi",type:"Đại từ",vi:"Ai",ex:"你是谁？"},
+{zh:"什么",py:"shénme",type:"Đại từ",vi:"Cái gì?",ex:"这是什么？"},
+{zh:"十",py:"shí",type:"Số từ",vi:"Số 10",ex:"十块钱一份。"},
+{zh:"时候",py:"shíhou",type:"Danh từ",vi:"Lúc, khi nào",ex:"我小时候很喜欢你。"},
+{zh:"是",py:"shì",type:"Động từ",vi:"Là",ex:"我是你的小宝贝。"},
+{zh:"书",py:"shū",type:"Danh từ",vi:"Sách",ex:"这是你的书。"},
+{zh:"水",py:"shuǐ",type:"Danh từ",vi:"Nước",ex:"我喝矿泉水。"},
+{zh:"水果",py:"shuǐguǒ",type:"Danh từ",vi:"Hoa quả",ex:"你喜欢哪种水果呢？"},
+{zh:"睡觉",py:"shuìjiào",type:"Động từ",vi:"Ngủ",ex:"我喜欢睡觉。"},
+{zh:"说话",py:"shuōhuà",type:"Động từ",vi:"Nói chuyện",ex:"你别说废话。"},
+{zh:"四",py:"sì",type:"Số từ",vi:"Số 4",ex:"四月我打算来河内。"},
+{zh:"岁",py:"suì",type:"Danh từ",vi:"Tuổi",ex:"你今年多少岁？"},
+{zh:"他",py:"tā",type:"Đại từ",vi:"Anh ấy",ex:"他是谁？"},
+{zh:"她",py:"tā",type:"Đại từ",vi:"Cô ấy",ex:"你猜猜她是谁？"},
+{zh:"太",py:"tài",type:"Trạng từ",vi:"Quá",ex:"我太可爱了。"},
+{zh:"天气",py:"tiānqi",type:"Danh từ",vi:"Thời tiết",ex:"这几天天气很好。"},
+{zh:"听",py:"tīng",type:"Động từ",vi:"Nghe",ex:"你听什么歌？"},
+{zh:"同学",py:"tóngxué",type:"Danh từ",vi:"Bạn học",ex:"这是我老同学。"},
+{zh:"喂",py:"wèi",type:"Thán từ",vi:"Alo, này",ex:"喂，请问王老师在吗？"},
+{zh:"我",py:"wǒ",type:"Đại từ",vi:"Tôi, mình",ex:"我是…"},
+{zh:"我们",py:"wǒmen",type:"Đại từ",vi:"Chúng tôi",ex:"我们是大学的学生。"},
+{zh:"五",py:"wǔ",type:"Số từ",vi:"Số 5",ex:"我在国外工作五年了。"},
+{zh:"喜欢",py:"xǐhuan",type:"Động từ",vi:"Thích",ex:"我喜欢唱歌。"},
+{zh:"下",py:"xià",type:"Danh từ",vi:"Phía dưới",ex:"钱包在包子下面。"},
+{zh:"下午",py:"xiàwǔ",type:"Danh từ",vi:"Buổi chiều",ex:"下午去玩吗？"},
+{zh:"下雨",py:"xià yǔ",type:"Động từ",vi:"Trời mưa",ex:"突然下雨了！"},
+{zh:"先生",py:"xiānsheng",type:"Danh từ",vi:"Quý ông",ex:"张先生，欢迎光临。"},
+{zh:"现在",py:"xiànzài",type:"Danh từ",vi:"Bây giờ, hiện tại",ex:"现在几点了？"},
+{zh:"想",py:"xiǎng",type:"Động từ",vi:"Muốn, nhớ, nghĩ",ex:"我想去玩。"},
+{zh:"小",py:"xiǎo",type:"Tính từ",vi:"Bé, nhỏ",ex:"我是小可爱。"},
+{zh:"小姐",py:"xiǎojiě",type:"Danh từ",vi:"Quý cô, tiểu thư",ex:"小姐好。"},
+{zh:"些",py:"xiē",type:"Lượng từ",vi:"Một ít, vài",ex:"这些东西是谁买的？"},
+{zh:"写",py:"xiě",type:"Động từ",vi:"Viết",ex:"你写的汉字很好。"},
+{zh:"谢谢",py:"xièxie",type:"Cụm từ",vi:"Cảm ơn",ex:"谢谢你的帮助。"},
+{zh:"星期",py:"xīngqī",type:"Danh từ",vi:"Thứ (trong tuần)",ex:"今天星期二。"},
+{zh:"学生",py:"xuésheng",type:"Danh từ",vi:"Học sinh",ex:"这是我的学生。"},
+{zh:"学习",py:"xuéxí",type:"Động từ",vi:"Học tập",ex:"学生要好好学习。"},
+{zh:"学校",py:"xuéxiào",type:"Danh từ",vi:"Trường học",ex:"这是我的学校。"},
+{zh:"一",py:"yī",type:"Số từ",vi:"Số 1",ex:"第一是…"},
+{zh:"衣服",py:"yīfu",type:"Danh từ",vi:"Quần áo",ex:"我喜欢这件衣服。"},
+{zh:"医生",py:"yīshēng",type:"Danh từ",vi:"Bác sĩ",ex:"那位医生很照顾我。"},
+{zh:"医院",py:"yīyuàn",type:"Danh từ",vi:"Bệnh viện",ex:"这是医院。"},
+{zh:"椅子",py:"yǐzi",type:"Danh từ",vi:"Cái ghế",ex:"你可以到家具店买椅子。"},
+{zh:"有",py:"yǒu",type:"Động từ",vi:"Có",ex:"我有五个好朋友。"},
+{zh:"月",py:"yuè",type:"Danh từ",vi:"Tháng, mặt trăng",ex:"我打算五月去旅行。"},
+{zh:"在",py:"zài",type:"Động từ",vi:"Ở, tại",ex:"有我在。"},
+{zh:"再见",py:"zàijiàn",type:"Cụm từ",vi:"Tạm biệt",ex:"拜拜，再见。"},
+{zh:"怎么",py:"zěnme",type:"Đại từ",vi:"Thế nào, làm sao",ex:"你怎么了？"},
+{zh:"怎么样",py:"zěnmeyàng",type:"Đại từ",vi:"Như thế nào, sao vậy",ex:"最近怎么样？"},
+{zh:"这",py:"zhè",type:"Đại từ",vi:"Đây, này",ex:"这是怎么回事？"},
+{zh:"中国",py:"Zhōngguó",type:"Tên riêng",vi:"Trung Quốc",ex:"你想来中国留学。"},
+{zh:"中午",py:"zhōngwǔ",type:"Danh từ",vi:"Buổi trưa",ex:"中午你吃啥？"},
+{zh:"住",py:"zhù",type:"Động từ",vi:"Ở tại, sống tại",ex:"我住在宿舍。"},
+{zh:"桌子",py:"zhuōzi",type:"Danh từ",vi:"Cái bàn",ex:"这个桌子是什么品牌的？"},
+{zh:"字",py:"zì",type:"Danh từ",vi:"Chữ",ex:"你叫什么名字？"},
+{zh:"昨天",py:"zuótiān",type:"Danh từ",vi:"Hôm qua",ex:"昨天我才回来。"},
+{zh:"坐",py:"zuò",type:"Động từ",vi:"Ngồi, đi (phương tiện)",ex:"请坐。"},
+{zh:"做",py:"zuò",type:"Động từ",vi:"Làm",ex:"我做好我的事了。"}
+];
+
+// NAV
+function showTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  else {
+    const map={flashcard:0,quiz:1,stroke:2,wordlist:3};
+    document.querySelectorAll('nav button')[map[id]].classList.add('active');
+  }
+  if(id==='stroke') buildStrokeChips();
+  if(id==='wordlist') renderWordlist(VOCAB);
+}
+
+// TOAST
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// AUDIO
+function speakChinese(text){
+  if(!window.speechSynthesis){showToast('Trình duyệt không hỗ trợ TTS');return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='zh-CN'; u.rate=0.85; u.pitch=1;
+  const voices=speechSynthesis.getVoices();
+  const cn=voices.find(v=>v.lang.startsWith('zh'));
+  if(cn) u.voice=cn;
+  speechSynthesis.speak(u);
+}
+function speakChar(ch){speakChinese(ch);}
+function speakCurrent(){if(fcDeck.length)speakChinese(fcDeck[fcIdx].zh);}
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged=()=>{};
+
+// ===FLASHCARD===
+let fcDeck=[...VOCAB],fcIdx=0,fcFlipped=false;
+function fcFilter(){
+  const v=document.getElementById('fc-filter').value;
+  fcDeck=v==='all'?[...VOCAB]:VOCAB.filter(w=>w.type.includes(v));
+  fcIdx=0;fcFlipped=false;
+  document.getElementById('fc-wrap').classList.remove('flipped');
+  if(!fcDeck.length){showToast('Không có từ nào phù hợp!');return;}
+  fcUpdate();
+}
+function fcShuffle(){
+  for(let i=fcDeck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcDeck[i],fcDeck[j]]=[fcDeck[j],fcDeck[i]];}
+  fcIdx=0;fcFlipped=false;document.getElementById('fc-wrap').classList.remove('flipped');
+  fcUpdate();showToast('🔀 Đã trộn bài!');
+}
+function fcReset(){
+  fcDeck=[...VOCAB];fcIdx=0;fcFlipped=false;
+  document.getElementById('fc-filter').value='all';
+  document.getElementById('fc-wrap').classList.remove('flipped');
+  fcUpdate();showToast('↺ Đặt lại!');
+}
+function fcFlip(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('fc-wrap').classList.toggle('flipped',fcFlipped);
+  if(fcFlipped) speakChinese(fcDeck[fcIdx].zh);
+}
+function fcNav(d){
+  fcIdx=(fcIdx+d+fcDeck.length)%fcDeck.length;
+  fcFlipped=false;document.getElementById('fc-wrap').classList.remove('flipped');
+  fcUpdate();
+}
+function fcUpdate(){
+  const w=fcDeck[fcIdx];
+  document.getElementById('fc-hanzi').textContent=w.zh;
+  document.getElementById('fc-pinyin').textContent=w.py;
+  document.getElementById('fc-type').textContent=w.type;
+  document.getElementById('fc-hanzi-b').textContent=w.zh;
+  document.getElementById('fc-pinyin-b').textContent=w.py;
+  document.getElementById('fc-meaning').textContent=w.vi;
+  document.getElementById('fc-example').textContent=w.ex;
+  document.getElementById('fc-info').textContent=(fcIdx+1)+' / '+fcDeck.length;
+  document.getElementById('fc-progress').style.width=(((fcIdx+1)/fcDeck.length)*100)+'%';
+}
+function fcGoStroke(){
+  const ch=fcDeck[fcIdx].zh[0];
+  showTab('stroke',null);
+  setTimeout(()=>loadStrokeChar(ch),150);
+}
+fcUpdate();
+
+// ===QUIZ===
+let quizWords=[],quizIdx=0,quizCorrect=0,quizWrong=0,quizAnswered=false;
+const QTOTAL=20;
+function startQuiz(){
+  document.getElementById('quiz-result').classList.remove('show');
+  document.getElementById('quiz-area').style.display='';
+  quizWords=[...VOCAB].sort(()=>Math.random()-.5).slice(0,QTOTAL);
+  quizIdx=0;quizCorrect=0;quizWrong=0;
+  updateQScore();showQQuestion();
+}
+function updateQScore(){
+  document.getElementById('quiz-score').innerHTML='✅ '+quizCorrect+' &nbsp;❌ '+quizWrong;
+}
+function showQQuestion(){
+  if(quizIdx>=QTOTAL){endQuiz();return;}
+  quizAnswered=false;
+  const mode=document.getElementById('quiz-mode').value;
+  const w=quizWords[quizIdx];
+  document.getElementById('quiz-qnum').textContent='Câu '+(quizIdx+1)+' / '+QTOTAL;
+  document.getElementById('quiz-progress').style.width=((quizIdx/QTOTAL)*100)+'%';
+  document.getElementById('quiz-feedback').className='quiz-feedback';
+  document.getElementById('quiz-next-btn').style.display='none';
+  if(mode==='zh2vi'){
+    document.getElementById('quiz-hanzi').textContent=w.zh;
+    document.getElementById('quiz-pinyin').textContent=w.py;
+    document.getElementById('quiz-qtype').textContent=w.type;
+    document.getElementById('quiz-prompt').textContent='Chọn nghĩa tiếng Việt đúng:';
+    buildQOptions(w,'vi');
+  }else if(mode==='vi2zh'){
+    document.getElementById('quiz-hanzi').textContent=w.vi;
+    document.getElementById('quiz-pinyin').textContent='';
+    document.getElementById('quiz-qtype').textContent='→ Chọn chữ Hán tương ứng';
+    document.getElementById('quiz-prompt').textContent='Chọn chữ Hán đúng:';
+    buildQOptions(w,'zh');
+  }else{
+    document.getElementById('quiz-hanzi').textContent=w.zh;
+    document.getElementById('quiz-pinyin').textContent='';
+    document.getElementById('quiz-qtype').textContent=w.type;
+    document.getElementById('quiz-prompt').textContent='Chọn phiên âm pinyin đúng:';
+    buildQOptions(w,'py');
+  }
+  speakChinese(w.zh);
+}
+function buildQOptions(correct,field){
+  const opts=[correct];
+  const pool=VOCAB.filter(v=>v!==correct);
+  while(opts.length<4){
+    const r=pool[Math.floor(Math.random()*pool.length)];
+    if(!opts.find(o=>o[field]===r[field])) opts.push(r);
+  }
+  opts.sort(()=>Math.random()-.5);
+  const letters=['A','B','C','D'];
+  const c=document.getElementById('quiz-options');
+  c.innerHTML='';
+  opts.forEach((o,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.innerHTML='<span class="opt-letter">'+letters[i]+'.</span> '+o[field];
+    btn.onclick=()=>checkQAnswer(btn,o[field]===correct[field],correct,field);
+    c.appendChild(btn);
+  });
+}
+function checkQAnswer(btn,ok,correct,field){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  document.querySelectorAll('.quiz-opt').forEach(b=>{
+    b.disabled=true;
+    const txt=b.textContent.trim().replace(/^[A-D]\.\s*/,'');
+    if(txt===correct[field]) b.classList.add('correct');
+  });
+  const fb=document.getElementById('quiz-feedback');
+  if(ok){
+    btn.classList.add('correct');quizCorrect++;
+    fb.textContent='✅ Chính xác! '+correct.zh+' — '+correct.vi;
+    fb.className='quiz-feedback show ok';
+  }else{
+    btn.classList.add('wrong');quizWrong++;
+    fb.textContent='❌ Sai! Đáp án đúng: '+correct[field];
+    fb.className='quiz-feedback show fail';
+  }
+  updateQScore();
+  document.getElementById('quiz-next-btn').style.display='';
+}
+function quizNext(){quizIdx++;showQQuestion();}
+function endQuiz(){
+  document.getElementById('quiz-area').style.display='none';
+  document.getElementById('quiz-result').classList.add('show');
+  document.getElementById('quiz-final-score').textContent=quizCorrect+'/'+QTOTAL;
+  const p=quizCorrect/QTOTAL;
+  document.getElementById('quiz-final-msg').textContent=
+    p>=.9?'🏆 Xuất sắc! Bạn đã thuộc bài rất tốt!':
+    p>=.7?'👍 Tốt lắm! Tiếp tục ôn thêm nhé!':
+    p>=.5?'📖 Ổn đó! Hãy ôn thêm các từ khó.':
+          '💪 Cố lên! Ôn flashcard rồi thử lại!';
+}
+
+// ===STROKE===
+let hwWriter=null,currentStrokeChar='';
+function buildStrokeChips(){
+  const c=document.getElementById('stroke-chips');
+  if(c.children.length>0)return;
+  VOCAB.forEach(w=>{
+    if(w.zh.length===1){
+      const chip=document.createElement('span');
+      chip.className='stroke-chip';
+      chip.textContent=w.zh;
+      chip.onclick=()=>loadStrokeChar(w.zh);
+      c.appendChild(chip);
+    }
+  });
+}
+function doStrokeSearch(){
+  const v=document.getElementById('stroke-input').value.trim();
+  if(v) loadStrokeChar(v[0]);
+}
+document.getElementById('stroke-input').addEventListener('keydown',e=>{if(e.key==='Enter')doStrokeSearch();});
+function loadStrokeChar(ch){
+  currentStrokeChar=ch;
+  document.getElementById('stroke-input').value=ch;
+  document.querySelectorAll('.stroke-chip').forEach(c=>c.classList.toggle('active',c.textContent===ch));
+  const cont=document.getElementById('stroke-canvas');
+  cont.innerHTML='';
+  const sz=Math.min(window.innerWidth-80,280);
+  cont.style.width=sz+'px';cont.style.height=sz+'px';
+  try{
+    hwWriter=HanziWriter.create('stroke-canvas',ch,{
+      width:sz,height:sz,padding:22,
+      showOutline:true,
+      strokeColor:'#e53935',outlineColor:'#ffcdd2',
+      drawingColor:'#1565c0',drawingWidth:4,
+      strokeAnimationSpeed:1,delayBetweenStrokes:300,
+    });
+  }catch(e){showToast('Không tìm thấy nét chữ: '+ch);}
+  const word=VOCAB.find(w=>w.zh===ch||w.zh[0]===ch);
+  const panel=document.getElementById('stroke-info-panel');
+  panel.innerHTML=word?
+    '<h2>'+word.zh+'</h2><div class="s-pinyin">'+word.py+'</div><div class="s-meaning">'+word.vi+'</div><div class="s-type">'+word.type+'</div><div class="s-example">'+word.ex+'</div>':
+    '<h2>'+ch+'</h2><div class="s-pinyin">—</div>';
+  document.getElementById('stroke-result').style.display='';
+  speakChinese(ch);
+}
+function strokeAnimate(){if(hwWriter)hwWriter.animateCharacter();}
+function strokeQuiz(){
+  if(hwWriter){
+    showToast('✏️ Hãy vẽ lại chữ theo thứ tự nét!');
+    hwWriter.quiz({onComplete:()=>showToast('🎉 Viết đúng thứ tự nét rồi!')});
+  }
+}
+
+// ===WORDLIST===
+function renderWordlist(list){
+  document.getElementById('wl-count').textContent='Hiển thị '+list.length+' / '+VOCAB.length+' từ';
+  document.getElementById('wl-tbody').innerHTML=list.map(w=>`
+    <tr>
+      <td><div class="wl-hanzi" onclick="openStroke('${w.zh}')" title="Xem nét chữ">${w.zh}</div><div class="wl-pinyin">${w.py}</div></td>
+      <td>${w.py}</td>
+      <td><span class="wl-badge">${w.type}</span></td>
+      <td>${w.vi}</td>
+      <td style="font-size:13px;color:#888;">${w.ex}</td>
+      <td><button class="wl-audio-btn" onclick="speakChinese('${w.zh}')" title="Phát âm">🔊</button></td>
+    </tr>`).join('');
+}
+function wlSearch(){
+  const q=document.getElementById('wl-search').value.toLowerCase();
+  renderWordlist(VOCAB.filter(w=>w.zh.includes(q)||w.py.toLowerCase().includes(q)||w.vi.toLowerCase().includes(q)||w.type.toLowerCase().includes(q)));
+}
+function openStroke(zh){
+  showTab('stroke',null);
+  setTimeout(()=>loadStrokeChar(zh[0]),150);
+}
+renderWordlist(VOCAB);
+</script>
+</body>
+</html>
